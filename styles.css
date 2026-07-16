@@ -1,0 +1,302 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f4f4;
+  color: #222;
+  line-height: 1.6;
+}
+
+body.dark-theme {
+  background: #111827;
+  color: white;
+}
+
+body.dark-theme .search-section,
+body.dark-theme .results-section,
+body.dark-theme .favorites-section {
+  background: #1f2937;
+}
+
+body.dark-theme input[type="text"] {
+  background: #374151;
+  color: white;
+  border-color: #555;
+}
+
+body.dark-theme #results a,
+body.dark-theme .favorite-word {
+  color: #60a5fa;
+}
+
+body.dark-theme #theme-toggle {
+  background: #374151;
+  color: white;
+}
+
+header {
+  background: #2563eb;
+  color: white;
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+header p {
+  max-width: 700px;
+  margin: auto;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+/* Theme Button */
+
+#theme-toggle {
+  background: white;
+  color: #2563eb;
+}
+
+#theme-toggle:hover {
+  background: #f1f5f9;
+}
+
+main {
+  max-width: 850px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+section {
+  margin-bottom: 1.5rem;
+}
+
+.search-section,
+.results-section,
+.favorites-section {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+input[type="text"] {
+  padding: 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+input[type="text"]:focus-visible {
+  outline: 3px solid #60a5fa;
+  border-color: #2563eb;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 0.8rem 1.2rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+button:active {
+  background: #1e40af;
+}
+
+button:disabled {
+  background: #bdbdbd;
+  cursor: not-allowed;
+}
+
+button:focus-visible {
+  outline: 3px solid orange;
+}
+
+#loading-message {
+  color: #666;
+  font-style: italic;
+}
+
+#error-message {
+  color: #dc2626;
+  font-weight: bold;
+}
+
+.hidden {
+  display: none;
+}
+
+#results h2 {
+  font-size: 2rem;
+  color: #2563eb;
+  margin-bottom: 0.5rem;
+}
+
+#results h3 {
+  margin-top: 1.2rem;
+  color: #444;
+}
+
+#results p {
+  margin-bottom: 0.8rem;
+}
+
+#results ul {
+  margin-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+#results li {
+  margin-bottom: 0.5rem;
+}
+
+#results a {
+  color: #2563eb;
+  word-break: break-all;
+  text-decoration: none;
+}
+
+#results a:hover {
+  text-decoration: underline;
+}
+
+.phonetic {
+  color: #666;
+  font-style: italic;
+  margin-bottom: 1rem;
+}
+
+.audio-btn {
+  margin-bottom: 1rem;
+}
+
+.example {
+  margin-top: 0.5rem;
+  color: #555;
+  font-style: italic;
+}
+
+.synonyms {
+  margin-top: 0.8rem;
+  color: green;
+}
+
+.favorites-section h2 {
+  margin-bottom: 1rem;
+}
+
+#favorites-empty {
+  color: #666;
+}
+
+#favorites-list {
+  list-style: none;
+}
+
+#favorites-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.favorite-word {
+  cursor: pointer;
+  font-weight: bold;
+  color: #2563eb;
+}
+
+.favorite-word:hover {
+  text-decoration: underline;
+}
+
+.remove-btn {
+  background: crimson;
+}
+
+.remove-btn:hover {
+  background: darkred;
+}
+
+.saved {
+  background: #dbeafe;
+  border-left: 5px solid #2563eb;
+  padding-left: 0.5rem;
+}
+
+.part-of-speech {
+  display: inline-block;
+  background: #2563eb;
+  color: white;
+  padding: 0.2rem 0.6rem;
+  border-radius: 5px;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 2rem;
+  }
+
+  main {
+    padding: 0.8rem;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  #favorites-list li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  header {
+    padding: 1.5rem 0.8rem;
+  }
+
+  header h1 {
+    font-size: 1.8rem;
+  }
+
+  .search-section,
+  .results-section,
+  .favorites-section {
+    padding: 1rem;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  input[type="text"] {
+    font-size: 0.95rem;
+  }
+}

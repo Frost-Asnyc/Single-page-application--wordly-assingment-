@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wordly Dictionary SPA</title>
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>📖 Wordly Dictionary</h1>
+
+      <p>
+        Wordly is a Single Page Dictionary Application that lets you search for
+        English words, discover their meanings, pronunciations, synonyms,
+        examples, and save your favorite words.
+      </p>
+
+      <!-- Optional Theme Button -->
+
+      <button id="theme-toggle" type="button" aria-label="Toggle Dark Theme">
+        🌙 Theme
+      </button>
+    </header>
+
+    <main>
+      <!-- the search section -->
+      <section class="search-section">
+        <form id="search-form">
+          <label for="search"> Search for a Word </label>
+
+          <input
+            type="text"
+            id="search"
+            name="search"
+            placeholder="Enter an English word..."
+            autocomplete="off"
+            required />
+
+          <button id="search-button" type="submit">Search</button>
+        </form>
+      </section>
+
+      <!-- the message section -->
+      <section class="message-section">
+        <p id="loading-message" class="hidden" role="status">Loading...</p>
+
+        <p id="error-message" class="hidden" role="alert"></p>
+      </section>
+
+      <section id="results" class="results-section"></section>
+
+      <!-- the favorites section -->
+
+      <section class="favorites-section">
+        <h2>⭐ Favorite Words</h2>
+
+        <p id="favorites-empty">No favorite words saved yet.</p>
+
+        <ul id="favorites-list">
+          <li>Word Phonetic Search Again Button Remove Button</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+  <script src="index.js" defer></script>
+</html>
