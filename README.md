@@ -107,11 +107,11 @@ _(Add your own screenshot to the `assets/` folder and confirm the filename match
 
 ## Live Demo
 
-🔗 [View the live application](YOUR-DEPLOYED-LINK-HERE)
+🔗 [View the live application](https://frost-asnyc.github.io/Single-page-application--wordly-assingment-/)
 
 ## Repository
 
-🔗 [GitHub Repository](YOUR-GITHUB-REPO-URL-HERE)
+🔗 [GitHub Repository](https://github.com/Frost-Asnyc/Single-page-application--wordly-assingment-)
 
 ---
 
