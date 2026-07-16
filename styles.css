@@ -1,3 +1,7 @@
+* {
+  box-sizing: border-box;
+}
+
 body {
   font-family: Arial, Helvetica, sans-serif;
   background-color: #f4f4f4;
@@ -155,7 +159,8 @@ button:focus-visible {
 
 #results h3 {
   margin-top: 1.2rem;
-  color: #444;
+  color: white;
+  margin-left: 0.5rem;
 }
 
 #results p {
@@ -220,17 +225,19 @@ button:focus-visible {
   align-items: center;
   gap: 0.5rem;
   padding: 0.8rem 0;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid;
+  color: white;
 }
 
 .favorite-word {
   cursor: pointer;
   font-weight: bold;
-  color: #2563eb;
+  color: white;
 }
 
 .favorite-word:hover {
   text-decoration: underline;
+  color: white;
 }
 
 .remove-btn {

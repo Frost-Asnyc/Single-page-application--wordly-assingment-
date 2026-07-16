@@ -14,7 +14,6 @@ const favoritesEmpty = document.getElementById("favorites-empty");
 
 // 2. Initializing app
 
-// Runs once when the page loads: show any saved favorites immediately.
 document.addEventListener("DOMContentLoaded", () => {
   displayFavorites();
 });
@@ -22,24 +21,22 @@ document.addEventListener("DOMContentLoaded", () => {
 // 3. Handling search results
 
 searchForm.addEventListener("submit", (event) => {
-  event.preventDefault(); // stops the page from reloading — core to being an SPA
+  event.preventDefault();
 
   const rawValue = searchInput.value;
-  const word = rawValue.trim(); // removes leading/trailing spaces
+  const word = rawValue.trim();
 
   clearErrors();
   clearResults();
 
   if (word === "") {
     displayError("Please enter a word.");
-    return; // code stops here, and doesn't fetch anything
+    return;
   }
 
   handleSearch(word);
 });
 
-// (so favorites list can reuse this same logic when a
-// saved word is clicked)
 function handleSearch(word) {
   clearErrors();
   clearResults();
@@ -56,7 +53,6 @@ async function fetchWord(word) {
     const response = await fetch(url);
 
     if (!response.ok) {
-      //(The API returns 404 when a word isn't found)
       throw new Error("not-found");
     }
 
@@ -68,19 +64,17 @@ async function fetchWord(word) {
         "We could not find that word. Check the spelling and try again.",
       );
     } else {
-      // (covers network failures, CORS issues, etc.)
       displayError(
         "Something went wrong while loading the definition. Please try again.",
       );
     }
   } finally {
-    setLoading(false); // always runs, whether success or failure
+    setLoading(false);
   }
 }
 
 // 5. display word result
 function displayWord(data) {
-  // Defensive check: make sure we got a usable array with at least one entry
   if (!Array.isArray(data) || data.length === 0) {
     displayError(
       "Something went wrong while loading the definition. Please try again.",
@@ -91,12 +85,10 @@ function displayWord(data) {
   const entry = data[0];
   clearResults();
 
-  //  Word heading
   const wordHeading = document.createElement("h2");
   wordHeading.textContent = entry.word;
   resultsSection.appendChild(wordHeading);
 
-  //   Phonetic text
   let phoneticText = entry.phonetic;
   if (!phoneticText && Array.isArray(entry.phonetics)) {
     const withText = entry.phonetics.find((p) => p.text);
@@ -104,25 +96,25 @@ function displayWord(data) {
   }
   if (phoneticText) {
     const phoneticEl = document.createElement("p");
+    phoneticEl.classList.add("phonetic"); // FIX: applies your .phonetic CSS
     phoneticEl.textContent = phoneticText;
     resultsSection.appendChild(phoneticEl);
   }
 
-  //     Audio button
-
   const audioUrl = getAudioUrl(entry);
   if (audioUrl) {
     const audioButton = document.createElement("button");
-    audioButton.type = "button"; // NOT "submit" — it's inside no form here, but good practice
+    audioButton.type = "button";
+    audioButton.classList.add("audio-btn"); // FIX: applies your .audio-btn CSS
     audioButton.textContent = "🔊 Play pronunciation";
     audioButton.addEventListener("click", () => playAudio(audioUrl));
     resultsSection.appendChild(audioButton);
   }
 
-  //    Meanings section: (part of speech, definitions, examples)
   if (Array.isArray(entry.meanings)) {
     entry.meanings.forEach((meaning) => {
       const posHeading = document.createElement("h3");
+      posHeading.classList.add("part-of-speech"); // FIX: applies your .part-of-speech CSS
       posHeading.textContent = meaning.partOfSpeech;
       resultsSection.appendChild(posHeading);
 
@@ -135,6 +127,7 @@ function displayWord(data) {
 
           if (def.example) {
             const exampleEl = document.createElement("p");
+            exampleEl.classList.add("example"); // FIX: applies your .example CSS
             exampleEl.textContent = `Example: ${def.example}`;
             defItem.appendChild(exampleEl);
           }
@@ -147,7 +140,6 @@ function displayWord(data) {
     });
   }
 
-  //     Synonyms: (combine + dedupe from both definition-level and meaning-level)
   const synonyms = getSynonyms(entry);
   if (synonyms.length > 0) {
     const synHeading = document.createElement("h3");
@@ -155,11 +147,11 @@ function displayWord(data) {
     resultsSection.appendChild(synHeading);
 
     const synText = document.createElement("p");
+    synText.classList.add("synonyms"); // FIX: applies your .synonyms CSS
     synText.textContent = synonyms.join(", ");
     resultsSection.appendChild(synText);
   }
 
-  //     Source link
   if (Array.isArray(entry.sourceUrls) && entry.sourceUrls.length > 0) {
     const sourceLink = document.createElement("a");
     sourceLink.href = entry.sourceUrls[0];
@@ -168,11 +160,9 @@ function displayWord(data) {
     resultsSection.appendChild(sourceLink);
   }
 
-  //   Favorite button
   const favoriteButton = document.createElement("button");
   favoriteButton.type = "button";
   updateFavoriteButton(favoriteButton, entry.word);
-
   favoriteButton.addEventListener("click", () => {
     if (isFavorite(entry.word)) {
       removeFavorite(entry.word);
@@ -212,7 +202,6 @@ function getSynonyms(entry) {
     });
   }
 
-  // Set removes duplicates automatically
   return [...new Set(all)];
 }
 
@@ -241,7 +230,7 @@ function setLoading(isLoading) {
   }
 }
 
-// 9. Audio palyback
+// 9. Audio playback
 
 function playAudio(url) {
   const audio = new Audio(url);
@@ -257,7 +246,7 @@ function getFavorites() {
     const parsed = JSON.parse(stored);
     return Array.isArray(parsed) ? parsed : [];
   } catch (error) {
-    return []; // storage missing or corrupted JSON
+    return [];
   }
 }
 
@@ -313,6 +302,7 @@ function displayFavorites() {
 
     const wordButton = document.createElement("button");
     wordButton.type = "button";
+    wordButton.classList.add("favorite-word"); // FIX: applies your .favorite-word CSS
     wordButton.textContent = fav.phonetic
       ? `${fav.word} (${fav.phonetic})`
       : fav.word;
@@ -323,6 +313,7 @@ function displayFavorites() {
 
     const removeButton = document.createElement("button");
     removeButton.type = "button";
+    removeButton.classList.add("remove-btn"); // FIX: applies your .remove-btn CSS
     removeButton.textContent = "Remove";
     removeButton.addEventListener("click", () => {
       removeFavorite(fav.word);
@@ -344,7 +335,6 @@ themeToggle?.addEventListener("click", () => {
   localStorage.setItem("theme", isDark ? "dark" : "light");
 });
 
-// on load, restore saved preference
 if (localStorage.getItem("theme") === "dark") {
   document.body.classList.add("dark-theme");
 }

@@ -29,14 +29,12 @@
       <section class="search-section">
         <form id="search-form">
           <label for="search"> Search for a Word </label>
-
           <input
             type="text"
             id="search"
             name="search"
             placeholder="Enter an English word..."
-            autocomplete="off"
-            required />
+            autocomplete="on" />
 
           <button id="search-button" type="submit">Search</button>
         </form>
@@ -58,11 +56,9 @@
 
         <p id="favorites-empty">No favorite words saved yet.</p>
 
-        <ul id="favorites-list">
-          <li>Word Phonetic Search Again Button Remove Button</li>
-        </ul>
+        <ul id="favorites-list"></ul>
       </section>
     </main>
+    <script src="index.js" defer></script>
   </body>
-  <script src="index.js" defer></script>
 </html>
